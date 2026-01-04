@@ -1,16 +1,17 @@
-
+import { ConfigService } from '@nestjs/config';
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import Redis from 'ioredis';
 
 @Injectable()
 export class RedisService implements OnModuleInit, OnModuleDestroy {
+  
+  constructor(private readonly configService: ConfigService) {}
   private client: Redis;
 
   onModuleInit() {
-    this.client = new Redis({
-      host: 'localhost', // Docker এ run করা host
-      port: 6379,        // default port
-    });
+    const redisUrl = this.configService.get<string>('REDIS_URL');
+
+    this.client = new Redis(redisUrl as string);
 
     this.client.on('connect', () => {
       console.log('Redis client connected');
