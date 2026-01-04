@@ -1,9 +1,10 @@
-import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import Redis from 'ioredis';
 
 @Injectable()
 export class RedisService implements OnModuleInit, OnModuleDestroy {
+  
   private client: Redis;
 
   constructor(private readonly configService: ConfigService) {}
@@ -11,11 +12,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
   onModuleInit() {
     const redisUrl = this.configService.get<string>('REDIS_URL');
 
-    if (typeof redisUrl !== 'string' || !redisUrl.trim()) {
-      throw new Error('REDIS_URL must be defined to initialize Redis module');
-    }
-
-    this.client = new Redis(redisUrl);
+    this.client = new Redis(redisUrl as string);
 
     this.client.on('connect', () => {
       console.log('Redis client connected');
