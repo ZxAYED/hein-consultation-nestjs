@@ -10,6 +10,12 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
   constructor(private readonly configService: ConfigService) {}
 
   onModuleInit() {
+    // this.client = new Redis({
+    //   host: 'localhost',
+    //   port: 6379,
+    // });
+    // this.client = new Redis(
+    // );
     const redisUrl = this.configService.get<string>('REDIS_URL');
 
     this.client = new Redis(redisUrl as string);
